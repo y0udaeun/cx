@@ -56,6 +56,7 @@ nav {
   display: flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
 }
 
 .nav-logo span {
@@ -63,6 +64,7 @@ nav {
   background: var(--or);
   border-radius: 50%;
   display: inline-block;
+  flex-shrink: 0;
 }
 
 .nav-links {
@@ -85,14 +87,12 @@ nav {
 /* HERO */
 .hero {
   min-height: 100vh;
-  padding: 52px 0 0;
+  padding: 52px 80px 80px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   max-width: 1000px;
   margin: 0 auto;
-  padding-left: 80px;
-  padding-right: 80px;
 }
 
 .hero-eyebrow {
@@ -112,10 +112,11 @@ nav {
   width: 32px;
   height: 1px;
   background: var(--or);
+  flex-shrink: 0;
 }
 
 .hero-name {
-  font-size: clamp(56px, 8vw, 88px);
+  font-size: clamp(40px, 8vw, 88px);
   font-weight: 900;
   letter-spacing: -3px;
   line-height: 0.95;
@@ -135,34 +136,13 @@ nav {
 
 .hero-tagline strong { color: var(--ink); font-weight: 700; }
 
-.hero-stats {
-  display: flex;
-  gap: 40px;
-  margin-top: 48px;
-  padding-top: 32px;
-  border-top: 1px solid var(--border);
-}
-
-.stat-item .stat-num {
-  font-size: 32px;
-  font-weight: 900;
-  color: var(--black);
-  line-height: 1;
-  font-family: 'Pretendard', sans-serif;
-}
-
-.stat-item .stat-label {
-  font-size: 12px;
-  color: var(--gray-lt);
-  margin-top: 4px;
-}
-
 .hero-path {
   margin-top: 40px;
   display: flex;
   align-items: center;
   gap: 0;
   flex-wrap: wrap;
+  row-gap: 8px;
 }
 
 .path-node {
@@ -192,7 +172,7 @@ nav {
 section {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 80px 80px;
+  padding: 80px;
 }
 
 .sec-label {
@@ -408,113 +388,6 @@ section {
   line-height: 1.4;
 }
 
-/* EXPERIENCE */
-#experience { background: var(--white); }
-
-.exp-timeline {
-  position: relative;
-}
-
-.exp-timeline::before {
-  content: '';
-  position: absolute;
-  left: 148px;
-  top: 0; bottom: 0;
-  width: 1px;
-  background: var(--border);
-}
-
-.tl-item {
-  display: grid;
-  grid-template-columns: 148px 1fr;
-  gap: 0 40px;
-  margin-bottom: 40px;
-  position: relative;
-}
-
-.tl-item::after {
-  content: '';
-  position: absolute;
-  left: 144px;
-  top: 6px;
-  width: 9px; height: 9px;
-  border-radius: 50%;
-  background: var(--white);
-  border: 2px solid var(--border);
-}
-
-.tl-item.current::after {
-  background: var(--or);
-  border-color: var(--or);
-  box-shadow: 0 0 0 4px var(--or-bg);
-}
-
-.tl-meta .tl-period {
-  font-family: 'Pretendard', sans-serif;
-  font-size: 11px;
-  color: var(--gray-lt);
-  line-height: 1.4;
-  text-align: right;
-  padding-right: 24px;
-}
-
-.tl-meta .tl-company {
-  font-weight: 700;
-  font-size: 13px;
-  color: var(--black);
-  text-align: right;
-  padding-right: 24px;
-  margin-top: 6px;
-}
-
-.tl-meta .tl-role {
-  font-size: 11px;
-  color: var(--gray-lt);
-  text-align: right;
-  padding-right: 24px;
-}
-
-.tl-content .tl-title {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--black);
-  margin-bottom: 12px;
-  letter-spacing: -0.3px;
-}
-
-.tl-content ul {
-  list-style: none;
-}
-
-.tl-content ul li {
-  font-size: 13px;
-  color: var(--gray);
-  padding-left: 16px;
-  position: relative;
-  margin-bottom: 5px;
-  line-height: 1.55;
-}
-
-.tl-content ul li::before {
-  content: '–';
-  position: absolute;
-  left: 0;
-  color: var(--border);
-}
-
-.tl-highlight {
-  margin-top: 14px;
-  padding: 12px 16px;
-  background: var(--or-bg);
-  border-left: 3px solid var(--or);
-  border-radius: 0 8px 8px 0;
-  font-size: 12px;
-  color: var(--ink);
-  line-height: 1.6;
-}
-
-.tl-highlight strong { color: var(--or); font-weight: 700; }
-
 /* SKILLS */
 #skills { background: var(--surface); }
 
@@ -533,8 +406,6 @@ section {
   margin-bottom: 16px;
 }
 
-.skill-bars { }
-
 .skill-bar-item {
   margin-bottom: 14px;
 }
@@ -543,6 +414,7 @@ section {
   display: flex;
   justify-content: space-between;
   margin-bottom: 5px;
+  gap: 8px;
 }
 
 .sbi-name {
@@ -555,6 +427,7 @@ section {
   font-family: 'Pretendard', sans-serif;
   font-size: 11px;
   color: var(--gray-lt);
+  white-space: nowrap;
 }
 
 .sbi-track {
@@ -599,9 +472,8 @@ section {
 
 .edu-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
-  margin-bottom: 40px;
+  margin-bottom: 28px;
 }
 
 .edu-card {
@@ -694,6 +566,169 @@ footer {
 }
 
 .fc-item a { color: var(--or-dim); text-decoration: none; }
+
+/* ================================
+   RESPONSIVE — 태블릿 (768px 이하)
+   ================================ */
+@media (max-width: 768px) {
+  nav {
+    padding: 0 20px;
+  }
+
+  .nav-links {
+    gap: 16px;
+  }
+
+  .hero {
+    padding: 72px 24px 60px;
+  }
+
+  .hero-tagline {
+    font-size: 15px;
+  }
+
+  section {
+    padding: 60px 24px;
+  }
+
+  .divider {
+    padding: 0 24px;
+  }
+
+  .sec-title {
+    font-size: 26px;
+    margin-bottom: 28px;
+  }
+
+  /* strength: 2열 */
+  .strength-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .strength-card:nth-child(2) {
+    border-right: none;
+  }
+
+  .strength-card:nth-child(3) {
+    border-top: 1px solid var(--border);
+    border-right: none;
+    grid-column: 1 / -1;
+  }
+
+  /* projects */
+  .proj-featured {
+    padding: 28px 24px;
+  }
+
+  .pf-items {
+    grid-template-columns: 1fr;
+  }
+
+  .proj-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* skills */
+  .skills-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  /* edu */
+  .edu-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* footer */
+  footer {
+    padding: 48px 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
+
+  .footer-contacts {
+    text-align: left;
+  }
+}
+
+/* ================================
+   RESPONSIVE — 모바일 (480px 이하)
+   ================================ */
+@media (max-width: 480px) {
+  nav {
+    padding: 0 16px;
+  }
+
+  .nav-links {
+    gap: 10px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+
+  .hero {
+    padding: 68px 20px 52px;
+  }
+
+  .hero-name {
+    letter-spacing: -2px;
+  }
+
+  .hero-tagline {
+    font-size: 14px;
+  }
+
+  section {
+    padding: 48px 20px;
+  }
+
+  .divider {
+    padding: 0 20px;
+  }
+
+  .sec-title {
+    font-size: 22px;
+  }
+
+  /* strength: 1열 */
+  .strength-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .strength-card {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .strength-card:last-child {
+    border-bottom: none;
+  }
+
+  .strength-card:nth-child(3) {
+    grid-column: auto;
+    border-top: none;
+  }
+
+  .proj-featured {
+    padding: 24px 20px;
+    border-radius: 16px;
+  }
+
+  .pf-title {
+    font-size: 20px;
+  }
+
+  footer {
+    padding: 40px 20px;
+  }
+
+  .footer-left .fl-title {
+    font-size: 22px;
+  }
+}
 </style>
 </head>
 <body>
@@ -766,7 +801,6 @@ footer {
   <div class="sec-label">프로젝트</div>
   <div class="sec-title">실제로 한 일들</div>
 
-  <!-- Featured -->
   <div class="proj-featured">
     <div class="pf-badge">운영 품질 진단 · 리스크 관리 · 개선 제안</div>
     <div class="pf-title">입학처 서비스 품질 진단 및 개선 제안서</div>
@@ -791,7 +825,6 @@ footer {
     </div>
   </div>
 
-  <!-- Grid -->
   <div class="proj-grid">
     <div class="proj-card">
       <div class="proj-card-tag">운영 구조화 · 장애 대응</div>
@@ -804,7 +837,6 @@ footer {
       </ul>
       <div class="proj-card-result">운영 이슈 반복 감소 · 장애 대응 기준 수립</div>
     </div>
-
     <div class="proj-card">
       <div class="proj-card-tag">데이터 이전 · QA · 리스크</div>
       <div class="proj-card-title">공공기관 웹사이트 IA 개편</div>
@@ -815,7 +847,6 @@ footer {
       </ul>
       <div class="proj-card-result">데이터 유실 0건 · 안정적 서비스 오픈</div>
     </div>
-
     <div class="proj-card">
       <div class="proj-card-tag">운영 기준 수립 · 품질 관리</div>
       <div class="proj-card-title">가구 이커머스 리뉴얼 데이터 이관</div>
@@ -912,9 +943,8 @@ footer {
   <div class="sec-label">학력 · 교육 · 자격</div>
   <div class="sec-title">쌓아온 것들</div>
 
-  <!-- 학력 -->
   <div style="font-size:10px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--gray-lt); margin-bottom:12px;">학력</div>
-  <div class="edu-row" style="grid-template-columns: repeat(2, 1fr); margin-bottom:28px;">
+  <div class="edu-row" style="grid-template-columns: repeat(2, 1fr);">
     <div class="edu-card">
       <div class="edu-card-period">2026.03 —</div>
       <div class="edu-card-school">한국방송통신대학교</div>
@@ -927,9 +957,8 @@ footer {
     </div>
   </div>
 
-  <!-- 교육 -->
   <div style="font-size:10px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--gray-lt); margin-bottom:12px;">교육</div>
-  <div class="edu-row" style="grid-template-columns: repeat(2, 1fr); margin-bottom:28px;">
+  <div class="edu-row" style="grid-template-columns: repeat(2, 1fr);">
     <div class="edu-card">
       <div class="edu-card-period">2025.03 — 2025.05</div>
       <div class="edu-card-school">패스트캠퍼스</div>
@@ -942,7 +971,6 @@ footer {
     </div>
   </div>
 
-  <!-- 자격증 -->
   <div style="font-size:10px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--gray-lt); margin-bottom:12px;">자격증</div>
   <div class="cert-strip">
     <div class="cert-pill">
